@@ -1,0 +1,290 @@
+/* ==========================================================
+   style.css  —  ظاهر اپ آموزیک
+   رنگ‌ها را از همین بخش اول (:root) می‌توانی عوض کنی.
+   ========================================================== */
+
+/* --- فونت اختصاصی (فعلاً غیرفعال؛ از فونت پیش‌فرض گوشی استفاده می‌شود) ---
+   اگر فایل فونت (woff2) را در پوشه‌ی fonts گذاشتی، این بخش را از حالت کامنت دربیاور
+   و نام فایل را درست کن. راهنمای کامل در README.md هست.
+@font-face {
+  font-family: "MyFont";
+  src: url("./fonts/MyFont.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+*/
+
+@counter-style persian { system: numeric; symbols: "۰" "۱" "۲" "۳" "۴" "۵" "۶" "۷" "۸" "۹"; }
+
+:root {
+  --blue: #4D96FF;
+  --blue-dark: #2563C9;      /* آبی تیره‌تر برای دکمه‌ها (خوانایی متن سفید) */
+  --green: #6BCB77;
+  --yellow: #FFD93D;
+  --orange: #FF9F68;
+  --bg: #F5FAFF;
+  --text: #26384A;
+  --text2: #5B6B7F;          /* متن فرعی (کمی تیره‌تر از #718096 برای خوانایی) */
+  --card: #FFFFFF;
+  --line: #E5EDF5;
+  --blue-tint: #E3F0FF;
+  --green-tint: #E3F6E6;
+  --yellow-tint: #FFF5CC;
+  --orange-tint: #FFE8D9;
+  --shadow: 0 6px 16px rgba(38, 56, 74, .08);
+  --font: system-ui, -apple-system, "Segoe UI", Tahoma, "Noto Sans Arabic", "Noto Naskh Arabic", sans-serif;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: var(--font); font-size: 17px; line-height: 1.8;
+}
+img { max-width: 100%; }
+h1, h2, h3, p { margin: 0; }
+
+#app {
+  max-width: 560px; margin: 0 auto; min-height: 100vh;
+  padding: calc(8px + env(safe-area-inset-top)) 16px calc(104px + env(safe-area-inset-bottom));
+}
+
+/* رنگ هر بخش */
+.sec-blue   { --tint: var(--blue-tint);   --accent: var(--blue); }
+.sec-green  { --tint: var(--green-tint);  --accent: var(--green); }
+.sec-yellow { --tint: var(--yellow-tint); --accent: var(--yellow); }
+.sec-orange { --tint: var(--orange-tint); --accent: var(--orange); }
+
+/* ---------- انیمیشن‌ها (ساده و سبک) ---------- */
+@keyframes pageIn { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+@keyframes rise   { from { opacity: 0; transform: translateY(14px); }  to { opacity: 1; transform: none; } }
+@keyframes pop    { 0% { transform: scale(1); } 45% { transform: scale(1.35) rotate(-8deg); } 100% { transform: scale(1); } }
+.page-enter { animation: pageIn .28s ease both; }
+
+/* ---------- صفحه‌ی اصلی ---------- */
+.hero { padding: 26px 4px 4px; }
+.hero-title { font-size: 1.9rem; font-weight: 800; line-height: 1.5; }
+.hero-sub { font-size: .95rem; color: var(--text2); }
+.home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; }
+.home-card {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 18px 8px 16px; border-radius: 28px; background: var(--tint);
+  color: var(--text); text-decoration: none; box-shadow: var(--shadow);
+  animation: rise .45s ease both; animation-delay: calc(var(--i) * 70ms);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.home-card:active { transform: scale(.96); box-shadow: none; }
+.home-card img { width: 96px; height: 96px; object-fit: contain; }
+.home-card .t { font-weight: 800; font-size: 1.1rem; margin-top: 6px; line-height: 1.5; }
+.home-card .d { font-size: .9rem; color: var(--text2); }
+
+/* ---------- منوی پایین ---------- */
+#tabbar {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 560px; z-index: 20; display: flex; gap: 6px;
+  padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+  background: var(--card); border-top: 1px solid var(--line);
+  border-radius: 22px 22px 0 0; box-shadow: 0 -4px 14px rgba(38, 56, 74, .06);
+}
+.tab {
+  flex: 1; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border-radius: 16px; text-decoration: none; color: var(--text2); font-size: .8rem;
+  transition: background .2s ease, transform .15s ease;
+}
+.tab img { width: 30px; height: 30px; object-fit: contain; opacity: .7; transition: transform .2s ease, opacity .2s ease; }
+.tab:active { transform: scale(.94); }
+.tab.active { background: var(--blue-tint); color: var(--blue-dark); font-weight: 800; }
+.tab.active img { opacity: 1; transform: scale(1.1); }
+
+/* ---------- سربرگ صفحه‌های داخلی ---------- */
+.page-head { display: flex; align-items: center; gap: 12px; padding: 14px 0 10px; }
+.back-btn {
+  width: 46px; height: 46px; flex: none; border-radius: 15px; background: var(--card);
+  display: grid; place-items: center; color: var(--blue-dark); box-shadow: var(--shadow);
+}
+.back-btn:active { transform: scale(.94); }
+.back-btn svg { width: 22px; height: 22px; }
+.page-head h1 { font-size: 1.3rem; font-weight: 800; line-height: 1.5; }
+.page-head .sub { font-size: .85rem; color: var(--text2); line-height: 1.5; }
+.head-icon { width: 54px; height: 54px; margin-inline-start: auto; object-fit: contain; }
+
+/* ---------- دکمه‌ها ---------- */
+.btn {
+  min-height: 48px; padding: 8px 18px; border: 2px solid var(--blue-dark); border-radius: 16px;
+  background: var(--blue-dark); color: #fff; font: inherit; font-weight: 800; font-size: .98rem;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  text-decoration: none; cursor: pointer; transition: transform .15s ease, background .2s ease, box-shadow .2s ease;
+}
+.btn:active { transform: scale(.97); }
+.btn.ghost { background: var(--card); color: var(--blue-dark); border-color: var(--blue); }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn.wide { width: 100%; }
+.btn svg { width: 20px; height: 20px; }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.btn-row .btn { flex: 1; }
+
+/* ---------- ستاره ---------- */
+.star-btn { width: 48px; height: 48px; flex: none; border: 0; background: transparent; display: grid; place-items: center; cursor: pointer; }
+.star-btn svg { width: 30px; height: 30px; fill: transparent; stroke: #B58900; stroke-width: 1.8; stroke-linejoin: round; transition: fill .25s ease, stroke .25s ease; }
+.star-btn.on svg { fill: var(--yellow); stroke: #E0A800; }
+.star-btn.pop svg { animation: pop .38s ease; }
+
+/* ---------- کارت‌های فهرست ---------- */
+.item-card { display: flex; align-items: center; background: var(--card); border-radius: 22px; box-shadow: var(--shadow); margin: 12px 0; animation: rise .4s ease both; }
+.item-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 14px; text-decoration: none; color: inherit; border-radius: 22px; }
+.item-main:active { background: var(--tint); }
+.num { width: 42px; height: 42px; flex: none; border-radius: 50%; background: var(--tint); display: grid; place-items: center; font-weight: 800; }
+.item-title { font-weight: 800; line-height: 1.6; }
+.muted { color: var(--text2); font-size: .9rem; }
+.mt { margin-top: 14px; }
+
+/* ---------- جزوه ---------- */
+.paper { background: var(--card); border-radius: 24px; padding: 6px 18px 18px; box-shadow: var(--shadow); margin-top: 8px; }
+.paper-title { display: flex; align-items: center; gap: 4px; padding-top: 10px; }
+.paper-title h2 { flex: 1; font-size: 1.3rem; font-weight: 800; line-height: 1.6; }
+.les-text { margin: 14px 2px; }
+.box { border-radius: 18px; padding: 12px 16px; margin: 12px 0; }
+.box.formula { background: var(--blue-tint); border: 2px dashed var(--blue); text-align: center; font-weight: 800; font-size: 1.15rem; }
+.fline { padding: 2px 0; }
+.fline.ltr { direction: ltr; }
+.box.example { background: var(--green-tint); border-inline-start: 6px solid var(--green); }
+.box.tip { background: var(--yellow-tint); border-inline-start: 6px solid var(--yellow); }
+.box-label { display: inline-block; font-weight: 800; font-size: .82rem; background: var(--card); border-radius: 10px; padding: 0 12px; margin-bottom: 2px; }
+.math { display: inline-block; direction: ltr; unicode-bidi: isolate; }
+.math.big { font-size: 1.25rem; font-weight: 800; }
+.pager { display: flex; gap: 10px; margin-top: 16px; }
+.pager .btn { flex: 1; }
+
+/* ---------- کاربرگ ---------- */
+.ws-card { background: var(--card); border-radius: 22px; box-shadow: var(--shadow); padding: 14px 16px 16px; margin: 12px 0; animation: rise .4s ease both; }
+.ws-top { display: flex; align-items: center; }
+.ws-title { flex: 1; font-weight: 800; color: var(--text); text-decoration: none; line-height: 1.6; }
+.preview { list-style: none; margin: 6px 0 0; padding: 8px 14px; background: var(--tint); border-radius: 14px; }
+.preview li { padding: 2px 0; }
+.q-list { margin: 0; padding: 0; list-style: none; counter-reset: q; }
+.q-list > li { counter-increment: q; background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 14px 16px 12px; margin: 12px 0; position: relative; }
+.q-list > li::before { content: counter(q, persian); display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--green-tint); font-weight: 800; margin-inline-end: 10px; float: right; }
+.q-body { overflow: hidden; }
+.hint { display: block; font-size: .85rem; color: var(--text2); }
+.line { border-bottom: 2px dotted var(--line); height: 34px; margin-top: 8px; }
+.answers { background: var(--yellow-tint); border-radius: 20px; padding: 12px 16px; margin-top: 14px; animation: rise .3s ease both; }
+.answers ol { margin: 6px 0 0; padding-inline-start: 26px; }
+
+/* ---------- فلش‌کارت ---------- */
+.fc-top { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; }
+.fc-count { font-weight: 800; color: var(--text2); }
+.fc-stage { perspective: 1000px; margin: 6px 0 14px; }
+.fc-card { display: grid; min-height: 320px; cursor: pointer; transition: transform .5s ease; transform-style: preserve-3d; outline-offset: 4px; }
+.fc-card.flipped { transform: rotateY(180deg); }
+.face {
+  grid-area: 1 / 1; min-height: 320px; padding: 26px 22px; border-radius: 28px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: var(--shadow);
+}
+.face.front { background: var(--yellow-tint); border: 3px solid var(--yellow); }
+.face.back { background: var(--card); border: 3px solid var(--green); transform: rotateY(180deg); }
+.face-tag { font-size: .8rem; font-weight: 800; background: var(--card); border-radius: 10px; padding: 0 12px; color: var(--text2); }
+.fc-text { font-size: 1.6rem; font-weight: 800; line-height: 1.7; }
+.fc-text.small { font-size: 1.1rem; font-weight: 700; }
+.fc-nav { display: flex; gap: 12px; }
+.fc-nav .btn { flex: 1; }
+
+/* ---------- آزمون ---------- */
+.bar { height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--blue); border-radius: 99px; transition: width .4s ease; }
+.q-meta { display: flex; justify-content: space-between; font-weight: 800; color: var(--text2); margin: 14px 0 6px; font-size: .92rem; }
+.q-card { background: var(--card); border-radius: 22px; box-shadow: var(--shadow); padding: 16px 18px; margin: 10px 0; font-weight: 800; font-size: 1.12rem; line-height: 1.9; }
+.opt {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 10px 14px; margin: 10px 0;
+  border-radius: 18px; border: 2px solid var(--line); background: var(--card); font: inherit; font-size: 1.1rem; font-weight: 700;
+  color: var(--text); text-align: start; cursor: pointer; transition: transform .15s ease, background .25s ease, border-color .25s ease;
+}
+.opt:active { transform: scale(.98); }
+.opt .letter { width: 36px; height: 36px; flex: none; border-radius: 50%; background: var(--orange-tint); display: grid; place-items: center; font-size: .9rem; font-weight: 800; }
+.opt:disabled { cursor: default; }
+.opt:disabled:active { transform: none; }
+.opt.correct { background: var(--green-tint); border-color: var(--green); }
+.opt.correct .letter { background: var(--green); }
+.opt.wrong { background: var(--orange-tint); border-color: var(--orange); }
+.opt.wrong .letter { background: var(--orange); }
+.fb { border-radius: 20px; padding: 12px 16px; margin: 12px 0; animation: rise .3s ease both; }
+.fb.ok { background: var(--green-tint); }
+.fb.no { background: var(--orange-tint); }
+.fb strong { display: block; }
+.center { text-align: center; }
+.quiz-hero img { width: 150px; height: 150px; object-fit: contain; }
+.score { font-size: 3.2rem; font-weight: 900; line-height: 1.4; animation: rise .9s ease both .15s; }
+.score-msg { font-weight: 800; font-size: 1.15rem; animation: rise .9s ease both .5s; }
+.result-card { background: var(--card); border-radius: 26px; box-shadow: var(--shadow); padding: 20px 16px; margin-top: 10px; }
+.review { background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 12px 16px; margin: 10px 0; }
+.review.good { border-inline-start: 6px solid var(--green); }
+.review.bad { border-inline-start: 6px solid var(--orange); }
+.review .qt { font-weight: 800; }
+.review p { font-size: .95rem; }
+
+/* ---------- ذخیره‌شده‌ها ---------- */
+.group-title { font-weight: 800; font-size: 1.05rem; margin: 20px 4px 2px; display: flex; align-items: center; gap: 8px; }
+.group-title .cnt { background: var(--yellow-tint); border-radius: 99px; padding: 0 10px; font-size: .85rem; }
+.fc-mini { color: var(--text2); font-size: .9rem; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.empty { text-align: center; padding: 40px 12px; }
+.empty img { width: 150px; height: 150px; object-fit: contain; }
+.empty h2 { font-size: 1.2rem; margin-top: 10px; }
+
+/* ---------- درباره ---------- */
+.about { text-align: center; padding-top: 18px; }
+.about .logo { width: 128px; height: 128px; border-radius: 30px; box-shadow: var(--shadow); }
+.about h1 { font-size: 1.7rem; font-weight: 800; margin-top: 12px; }
+.about .slogan { color: var(--blue-dark); font-weight: 800; }
+.about .card { text-align: start; background: var(--card); border-radius: 22px; box-shadow: var(--shadow); padding: 14px 18px; margin-top: 14px; }
+.about .card h2 { font-size: 1.05rem; font-weight: 800; }
+.version { margin-top: 16px; display: inline-block; background: var(--blue-tint); color: var(--blue-dark); font-weight: 800; border-radius: 99px; padding: 2px 16px; font-size: .9rem; }
+
+/* ---------- پیام‌ها ---------- */
+#toast {
+  position: fixed; left: 50%; bottom: calc(94px + env(safe-area-inset-bottom)); transform: translate(-50%, 12px);
+  background: var(--text); color: #fff; padding: 8px 20px; border-radius: 99px; font-size: .92rem; font-weight: 700;
+  opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease; z-index: 40; white-space: nowrap;
+}
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+#update-bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 60; background: var(--blue-dark); color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 14px; font-weight: 700;
+  padding: calc(8px + env(safe-area-inset-top)) 14px 8px;
+}
+#update-bar button { min-height: 40px; padding: 4px 16px; border: 0; border-radius: 12px; background: var(--yellow); color: var(--text); font: inherit; font-weight: 800; cursor: pointer; }
+.error-box { text-align: center; padding: 48px 16px; }
+.error-box p { margin: 10px 0 18px; }
+.loading { text-align: center; padding: 80px 0; color: var(--text2); }
+
+/* ---------- کاربرانی که انیمیشن را خاموش کرده‌اند ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+@media (min-width: 600px) { body { font-size: 18px; } }
+
+/* ---------- چاپ ---------- */
+#print-area { display: none; }
+@media print {
+  @page { margin: 14mm; }
+  html, body { background: #fff !important; }
+  #app, #tabbar, #toast, #update-bar { display: none !important; }
+  #print-area { display: block; color: #000; font-size: 13pt; line-height: 1.9; }
+  #print-area * { animation: none !important; box-shadow: none !important; }
+  .pr-head { display: flex; justify-content: space-between; border-bottom: 2px solid #4D96FF; padding-bottom: 6px; margin-bottom: 12px; font-weight: 800; }
+  .pr-fields { display: flex; gap: 30px; margin: 8px 0 14px; }
+  .pr-fields span { flex: 1; border-bottom: 1px dotted #666; }
+  #print-area h2 { font-size: 17pt; margin: 8px 0; }
+  #print-area .box { -webkit-print-color-adjust: exact; print-color-adjust: exact; break-inside: avoid; }
+  .pr-lesson { break-after: page; }
+  .pr-lesson:last-child { break-after: auto; }
+  .pr-q { break-inside: avoid; display: flex; gap: 10px; min-height: 2.3cm; border-bottom: 1px dotted #999; padding: 6px 0; font-size: 14pt; }
+  .pr-q b { flex: none; }
+  .pr-answers { break-before: page; }
+  .pr-answers li { margin: 4px 0; }
+}
+
+
+/* شماره‌گذاری فارسی برای پاسخ‌نامه */
+.answers ol, .pr-answers ol { list-style-type: persian; }

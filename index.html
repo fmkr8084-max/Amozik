@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <!-- viewport-fit=cover یعنی اپ تمام صفحه‌ی گوشی را پر کند -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>آموزیک</title>
+  <meta name="description" content="آموزیک: یادگیری شیرین، قدم‌به‌قدم! جزوه، کاربرگ، فلش‌کارت و آزمون ریاضی پنجم ابتدایی.">
+  <meta name="theme-color" content="#4D96FF">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon-192.png">
+  <!-- برای نصب روی آیفون -->
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="آموزیک">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- نوار «نسخه‌ی جدید آماده است» -->
+  <div id="update-bar" hidden>
+    <span>نسخه‌ی جدید آماده است</span>
+    <button type="button" id="update-btn">به‌روزرسانی</button>
+  </div>
+
+  <div id="app">
+    <!-- محتوای هر صفحه اینجا نمایش داده می‌شود -->
+    <main id="view" aria-live="polite"></main>
+  </div>
+
+  <!-- منوی ثابت پایین -->
+  <nav id="tabbar" aria-label="منوی اصلی"></nav>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- محتوای مخصوص چاپ (فقط هنگام چاپ دیده می‌شود) -->
+  <div id="print-area" dir="rtl"></div>
+
+  <noscript><p style="padding:24px;text-align:center">برای استفاده از آموزیک، جاوااسکریپت مرورگر باید روشن باشد.</p></noscript>
+  <script src="./app.js"></script>
+</body>
+</html>
