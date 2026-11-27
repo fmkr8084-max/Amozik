@@ -1,0 +1,20 @@
+{
+  "palette": "Sky & Calm",
+  "primary": "#4D96FF",
+  "primaryDark": "#2563C9",
+  "secondary": "#6BCB77",
+  "accent": "#FFD93D",
+  "supporting": "#FF9F68",
+  "background": "#F5FAFF",
+  "text": "#26384A",
+  "textSecondary": "#5B6B7F",
+  "card": "#FFFFFF",
+  "line": "#E5EDF5",
+  "cardTints": {
+    "lessons": "#E3F0FF",
+    "worksheets": "#E3F6E6",
+    "flashcards": "#FFF5CC",
+    "quiz": "#FFE8D9"
+  },
+  "notes": "primaryDark و textSecondary دو رنگ مشتق‌شده برای خوانایی بهتر هستند (متن سفید روی دکمه و متن ریز)."
+}
